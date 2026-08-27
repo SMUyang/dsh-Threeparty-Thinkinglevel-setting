@@ -14,6 +14,20 @@ DeepSeek Harness (DSH) 专属插件：用于为第三方大模型服务商（Ope
 
 ## 安装与配置
 
+### 发布版 DSH 安装（无需源码 monorepo）
+
+本插件已去除全部 `workspace:^` 依赖，依赖固定为 npm 发布版本（`@deepseek-ai/cordis ^4.0.1`、`@deepseek-ai/schemastery ^3.18.1`），并携带 `dsh.bundle.patch` 声明，可被发布版 DSH 的 web profile 自动加载。
+
+在 web profile 目录下安装：
+
+```sh
+pnpm add dsh-plugin-model-thinking
+# 或本地目录 link 安装：
+pnpm add file:/path/to/dsh-plugin-model-thinking
+```
+
+安装后重启 dsh web，profile 会通过包内 `cordis.patch.yml` 自动挂载 `model-thinking` 插件条目；在 WebUI 设置或 profile 的 settings 文档中按下方示例填写 `providers` 配置即可。
+
 ### 在 `cordis.yml` 中挂载
 
 ```yaml

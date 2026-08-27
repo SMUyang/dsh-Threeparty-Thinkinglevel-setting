@@ -1,0 +1,6 @@
+# dsh-plugin-model-thinking bundle patch: mounts the third-party thinking-level plugin.
+- insert:
+    - id: model-thinking
+      name: dsh-plugin-model-thinking
+      config:
+        providers: {}

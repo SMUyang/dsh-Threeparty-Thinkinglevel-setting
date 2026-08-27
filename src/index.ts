@@ -1,7 +1,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import Schema from '@deepseek-ai/schemastery'
 import { resolveModelReasoning, formatThinkingPayload } from './catalog.ts'
-import type { ProviderThinkingProfile, ModelThinkingConfig, ThinkingLevel } from './types.ts'
+import type { ProviderThinkingProfile } from './types.ts'
 
 export * from './types.ts'
 export * from './catalog.ts'
@@ -96,8 +96,3 @@ export function apply(ctx: Context, config: Config = {}) {
   })
 }
 
-export default {
-  name,
-  Config,
-  apply,
-}

@@ -1,16 +1,24 @@
 {
   "name": "dsh-plugin-model-thinking",
   "version": "1.0.0",
-  "description": "DeepSeek Harness plugin for configuring customizable thinking levels and reasoning efforts for third-party LLM providers",
+  "description": "DeepSeek Harness plugin for configuring thinking levels / reasoning efforts of third-party LLM providers",
   "type": "module",
   "main": "src/index.ts",
   "exports": {
     ".": "./src/index.ts",
     "./package.json": "./package.json"
   },
+  "files": [
+    "src",
+    "cordis.patch.yml"
+  ],
   "dsh": {
-    "bundle": false,
-    "role": "extension"
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
   },
   "keywords": [
     "deepseek-harness",
@@ -22,11 +30,9 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:^",
-    "@deepseek-ai/dsh-llm": "workspace:^",
-    "@deepseek-ai/dsh-settings": "workspace:^"
+    "@deepseek-ai/cordis": "^4.0.1"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:^"
+    "@deepseek-ai/schemastery": "^3.18.1"
   }
 }
